@@ -1,0 +1,108 @@
+{
+  "base": "6e4831eb80a83cd2c1d0a0d777a1c3f5b2a28a9c",
+  "fixes": [
+    {
+      "id": "toolstrip-content-buffer",
+      "title": "Restore ToolStripContentPanel double buffering after sequential professional renderers",
+      "issue": null,
+      "description": null,
+      "base": "6e4831eb80a83cd2c1d0a0d777a1c3f5b2a28a9c",
+      "head": "af920ee018708c94513d3350d83de13f9062aeec",
+      "branch": "fix/winforms-toolstrip-content-buffer-nov30",
+      "files": [
+        {
+          "path": "src/System.Windows.Forms/System/Windows/Forms/Controls/ToolStrips/ToolStripContentPanel.cs",
+          "role": "production",
+          "blob": "db9241660ec0a8084ff380a99152da49868aed1b",
+          "baseBlob": "7dfd2c7aee4d34fe74e6cd2edf99c6cb78b9f238",
+          "sha256": "5EC80799E6DDB64B6FBB74DE590CF7CE8FF49C54B1D21B70CDCE676E8D2E0D22",
+          "additions": 10,
+          "deletions": 8
+        },
+        {
+          "path": "src/test/unit/System.Windows.Forms/System/Windows/Forms/ToolStripContentPanelTests.cs",
+          "role": "test",
+          "blob": "cc16949b98ebba0771843877753f36e159d2342a",
+          "baseBlob": "ebcd68b8efccc51de678f2ab74e220df1a2582f2",
+          "sha256": "EAF34BE7634F9663DEAAB39F3C5FAB424C9CEC201762666346504A755DCED496",
+          "additions": 23,
+          "deletions": 0
+        }
+      ],
+      "productionFiles": [
+        "src/System.Windows.Forms/System/Windows/Forms/Controls/ToolStrips/ToolStripContentPanel.cs"
+      ],
+      "testFiles": [
+        "src/test/unit/System.Windows.Forms/System/Windows/Forms/ToolStripContentPanelTests.cs"
+      ],
+      "redMethods": [
+        "System.Windows.Forms.Tests.ToolStripContentPanelTests.ToolStripContentPanel_Renderer_SwitchBetweenProfessionalRenderers_RestoresDoubleBuffering"
+      ],
+      "redExpected": {
+        "executed": 1,
+        "failed": 1
+      },
+      "greenFilters": [
+        "--filter-method",
+        "System.Windows.Forms.Tests.ToolStripContentPanelTests.ToolStripContentPanel_Renderer_*",
+        "System.Windows.Forms.Tests.ToolStripContentPanelTests.ToolStripContentPanel_OnRendererChanged_*"
+      ],
+      "redFailurePattern": "(?is)Expected:\\s*False\\s*Actual:\\s*True\\b",
+      "greenExpectedExecuted": null,
+      "greenMinimum": 40
+    },
+    {
+      "id": "progressbar-increment-overflow",
+      "title": "Clamp ProgressBar increments before narrowing to Int32",
+      "issue": null,
+      "description": "Increment and PerformStep can reset a nonzero progress bar to Minimum when a positive increment overflows Int32. Perform the sum in Int64 and clamp it to the configured range before storing the value.",
+      "base": "6e4831eb80a83cd2c1d0a0d777a1c3f5b2a28a9c",
+      "head": "cc98249c9f8c693101f852b7bb046624bafc19a0",
+      "branch": "fix/winforms-progressbar-increment-overflow-nov30",
+      "files": [
+        {
+          "path": "src/System.Windows.Forms/System/Windows/Forms/Controls/ProgressBar/ProgressBar.cs",
+          "role": "production",
+          "blob": "ca951c7f28f7f48e052630d418ce303bb18aa348",
+          "baseBlob": "9a5cdde50cac9fd7174b4c3e0a0a21c53ccaceb0",
+          "sha256": "1891DF649FA1F4F9C600A8B0FA9E1223B8EA8C87B83EAEAA721502B2A4FCD191",
+          "additions": 1,
+          "deletions": 12
+        },
+        {
+          "path": "src/test/unit/System.Windows.Forms/System/Windows/Forms/ProgressBarTests.cs",
+          "role": "test",
+          "blob": "27f06240f0bc504ee83dfd5e088a3910571419c1",
+          "baseBlob": "31fac31cc655e1cdc625d57d51e32f29b6f5300c",
+          "sha256": "3A7B66323EEFDA592D15602587A2804DB70EE73A3F52A02FEE6B23864454BE70",
+          "additions": 2,
+          "deletions": 0
+        }
+      ],
+      "productionFiles": [
+        "src/System.Windows.Forms/System/Windows/Forms/Controls/ProgressBar/ProgressBar.cs"
+      ],
+      "testFiles": [
+        "src/test/unit/System.Windows.Forms/System/Windows/Forms/ProgressBarTests.cs"
+      ],
+      "redMethods": [
+        "System.Windows.Forms.Tests.ProgressBarTests.ProgressBar_Increment_Invoke_Success",
+        "System.Windows.Forms.Tests.ProgressBarTests.ProgressBar_Increment_InvokeWithHandle_Success",
+        "System.Windows.Forms.Tests.ProgressBarTests.ProgressBar_PerformStep_Invoke_Success",
+        "System.Windows.Forms.Tests.ProgressBarTests.ProgressBar_PerformStep_InvokeWithHandle_Success"
+      ],
+      "redExpected": {
+        "failed": 8,
+        "executed": 72
+      },
+      "greenFilters": [
+        "--filter-method",
+        "System.Windows.Forms.Tests.ProgressBarTests.ProgressBar_Increment_*",
+        "System.Windows.Forms.Tests.ProgressBarTests.ProgressBar_PerformStep_*"
+      ],
+      "redFailurePattern": "(?is)Expected:\\s*100\\s*Actual:\\s*0\\b",
+      "greenExpectedExecuted": 78,
+      "greenMinimum": 78
+    }
+  ]
+}
