@@ -1,0 +1,76 @@
+{
+  "base": "6e4831eb80a83cd2c1d0a0d777a1c3f5b2a28a9c",
+  "fixes": [
+    {
+      "id": "resx-assembly-name-whitespace",
+      "title": "Preserve assembly names without a space after the comma in ResX resources",
+      "issue": null,
+      "description": null,
+      "base": "6e4831eb80a83cd2c1d0a0d777a1c3f5b2a28a9c",
+      "head": "15bf18a6ec6623afbe3328334f27bb6676dc2b8c",
+      "branch": "fix/winforms-resx-assembly-name-whitespace-nov30",
+      "files": [
+        {
+          "path": "src/System.Windows.Forms/System/Resources/ResXResourceReader.cs",
+          "role": "production",
+          "blob": "33491d2389f21c4c17e50aa1aee9ee1e4962b801",
+          "baseBlob": "2f397c94dc3b7722cf15d12a76301802dcace675",
+          "sha256": "1843E95E88B29BFE0B443F50FF1841715FBAB63419D2A8EAFA45453457CE3C06",
+          "additions": 1,
+          "deletions": 7
+        },
+        {
+          "path": "src/System.Windows.Forms/System/Resources/ResXResourceWriter.cs",
+          "role": "production",
+          "blob": "9f7258d07183b3421e7df2e007adbb87a2bb16a6",
+          "baseBlob": "ae334e1cf412cbd19c270d2d4008b73d03d3d0dd",
+          "sha256": "776D8F5904985499EAC246D6808C8E2F2CEE5AF963B6C2A48476C72EA0ECE56F",
+          "additions": 5,
+          "deletions": 5
+        },
+        {
+          "path": "src/test/unit/System.Windows.Forms/System/Resources/ResXResourceReaderTests.cs",
+          "role": "test",
+          "blob": "bfba3321afb55c240d69e38dc266d524a3ef7b3b",
+          "baseBlob": "567075eda2aae605482243e19a23a77c0dd7be11",
+          "sha256": "335E34C929B3D8B2621FB74063CF62F6F9131001470156D95944E45144044FF0",
+          "additions": 17,
+          "deletions": 0
+        },
+        {
+          "path": "src/test/unit/System.Windows.Forms/System/Resources/ResXResourceWriterTests.cs",
+          "role": "test",
+          "blob": "a1ad3642086550f047ebe2fa4d8382a761b7d686",
+          "baseBlob": "f5b27999f75f16222f480fe73d6c9a48e58683ef",
+          "sha256": "57B5D9CE0221A958E89908183C672B35B6E98E09008845F9AE5A632749E5EC4B",
+          "additions": 17,
+          "deletions": 0
+        }
+      ],
+      "productionFiles": [
+        "src/System.Windows.Forms/System/Resources/ResXResourceReader.cs",
+        "src/System.Windows.Forms/System/Resources/ResXResourceWriter.cs"
+      ],
+      "testFiles": [
+        "src/test/unit/System.Windows.Forms/System/Resources/ResXResourceReaderTests.cs",
+        "src/test/unit/System.Windows.Forms/System/Resources/ResXResourceWriterTests.cs"
+      ],
+      "redMethods": [
+        "System.Resources.Tests.ResXResourceWriterTests.ResXResourceWriter_AddResource_AssemblyNameWithoutSpace_RoundTrips",
+        "System.Resources.Tests.ResXResourceReaderTests.ResXResourceReader_GetEnumerator_AssemblyAliasWithoutSpace"
+      ],
+      "redExpected": {
+        "failed": 2,
+        "executed": 2
+      },
+      "greenFilters": [
+        "--filter-class",
+        "System.Resources.Tests.ResXResourceWriterTests",
+        "System.Resources.Tests.ResXResourceReaderTests"
+      ],
+      "redFailurePattern": "(?is)(?=.*System\\.Drawing\\.Point)(?=.*(?:drawing|ystem\\.Drawing\\.Primitives))(?=.*TypeLoadException)",
+      "greenExpectedExecuted": null,
+      "greenMinimum": 20
+    }
+  ]
+}
