@@ -1,0 +1,51 @@
+name: Verify MSHTML navigation and subscription cleanup
+
+on:
+  push:
+    branches: [validation/winforms-html-window-navigation-b]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ${{ matrix.arch }} ${{ matrix.configuration }}
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            configuration: Debug
+            rounds: 25
+          - arch: x64
+            configuration: Release
+            rounds: 25
+          - arch: x86
+            configuration: Release
+            rounds: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Configure Git
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build the baseline and repeat navigation and lifetime tests on the fix
+        run: |
+          & ./.validation/Test-Html.ps1 -Architecture ${{ matrix.arch }} -Configuration ${{ matrix.configuration }} -Rounds ${{ matrix.rounds }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: html-${{ matrix.arch }}-${{ matrix.configuration }}
+          path: html-results/
+          if-no-files-found: warn
+          retention-days: 14
+
