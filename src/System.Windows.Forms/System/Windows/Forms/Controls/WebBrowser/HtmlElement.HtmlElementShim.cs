@@ -63,7 +63,7 @@ public sealed partial class HtmlElement
             }
         }
 
-        public override IHTMLWindow2.Interface? AssociatedWindow => (IHTMLWindow2.Interface?)_associatedWindow?.GetManagedObject();
+        public override AgileComPointer<IHTMLWindow2>? AssociatedWindow => _associatedWindow;
 
         public IHTMLElement.Interface NativeHtmlElement => (IHTMLElement.Interface)_htmlElement.NativeHtmlElement.GetManagedObject();
 

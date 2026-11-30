@@ -176,7 +176,7 @@ public partial class HtmlWindowTests
             HtmlShim shim = elementEvents
                 ? manager.GetElementShim(button)!
                 : manager.GetDocumentShim(document)!;
-            HtmlWindow.HtmlWindowShim windowShim = manager.GetWindowShim(window)!;
+            HtmlWindow.HtmlWindowShim windowShim = Assert.IsType<HtmlWindow.HtmlWindowShim>(manager.GetWindowShim(window));
             AxHost.ConnectionPointCookie cookie = windowShim.TestAccessor.Dynamic._cookie;
             AgileComPointer<IHTMLWindow2> associatedWindow = shim.TestAccessor.Dynamic._associatedWindow;
             Assert.True(cookie.Connected);

@@ -38,7 +38,7 @@ public sealed unsafe partial class HtmlDocument
             }
         }
 
-        public override IHTMLWindow2.Interface? AssociatedWindow => (IHTMLWindow2.Interface?)_associatedWindow?.GetManagedObject();
+        public override AgileComPointer<IHTMLWindow2>? AssociatedWindow => _associatedWindow;
 
         public IHTMLDocument2.Interface NativeHtmlDocument2 => (IHTMLDocument2.Interface)_htmlDocument.NativeHtmlDocument2.GetManagedObject();
 

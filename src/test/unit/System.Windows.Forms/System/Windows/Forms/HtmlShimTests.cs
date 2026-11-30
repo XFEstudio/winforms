@@ -303,7 +303,7 @@ public class HtmlShimTests
         public bool FailDetach { get; set; }
         public Action? OnDetach { get; set; }
 
-        public override IHTMLWindow2.Interface? AssociatedWindow => null;
+        public override AgileComPointer<IHTMLWindow2>? AssociatedWindow => null;
 
         public override void ConnectToEvents() => Connected = true;
 

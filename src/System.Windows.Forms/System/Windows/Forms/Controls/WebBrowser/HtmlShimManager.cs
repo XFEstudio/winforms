@@ -151,18 +151,17 @@ internal sealed class HtmlShimManager : IDisposable
 
     private unsafe void OnShimAdded(HtmlShim addedShim)
     {
-        IHTMLWindow2.Interface? associatedWindow = addedShim.AssociatedWindow;
+        AgileComPointer<IHTMLWindow2>? associatedWindow = addedShim.AssociatedWindow;
         if (associatedWindow is null)
         {
             return;
         }
 
-        using var nativeWindow = ComHelpers.GetComScope<IHTMLWindow2>(associatedWindow);
         if (_htmlWindowShims is not null)
         {
             foreach (var (window, shim) in _htmlWindowShims)
             {
-                if (window.NativeHtmlWindow.IsSameNativeObject(nativeWindow.Value))
+                if (window.NativeHtmlWindow.IsSameNativeObject(associatedWindow))
                 {
                     shim.EnsureWindowObservation();
                     return;
@@ -172,7 +171,7 @@ internal sealed class HtmlShimManager : IDisposable
 
         // Only create a wrapper when the manager needs a new owner. A discarded duplicate wrapper
         // would leave another GIT registration waiting for finalization on every shim addition.
-        AddWindowShim(new HtmlWindow(this, ComHelpers.GetComPointer<IHTMLWindow2>(associatedWindow)));
+        AddWindowShim(new HtmlWindow(this, associatedWindow.GetInterface()));
     }
 
     /// <summary>
@@ -222,18 +221,15 @@ internal sealed class HtmlShimManager : IDisposable
         HtmlShim.DisposeAll(unloadedShims);
     }
 
-    private static unsafe bool IsAssociatedWindow(HtmlShim shim, HtmlWindow window)
+    private static bool IsAssociatedWindow(HtmlShim shim, HtmlWindow window)
     {
-        IHTMLWindow2.Interface? associatedWindow = shim.AssociatedWindow;
+        AgileComPointer<IHTMLWindow2>? associatedWindow = shim.AssociatedWindow;
         if (associatedWindow is null)
         {
             return false;
         }
 
-        // RCWs and AgileComPointer wrappers are not comparable; COM identity must be queried
-        // in the same apartment or the unloaded page's shims will never be removed.
-        using var nativeWindow = ComHelpers.GetComScope<IHTMLWindow2>(associatedWindow);
-        return window.NativeHtmlWindow.IsSameNativeObject(nativeWindow.Value);
+        return window.NativeHtmlWindow.IsSameNativeObject(associatedWindow);
     }
 
     public void Dispose()

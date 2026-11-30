@@ -110,7 +110,7 @@ internal abstract class HtmlShim : IDisposable
         }
     }
 
-    public abstract IHTMLWindow2.Interface? AssociatedWindow { get; }
+    public abstract AgileComPointer<IHTMLWindow2>? AssociatedWindow { get; }
 
     /// create connectionpoint cookie
     public abstract void ConnectToEvents();

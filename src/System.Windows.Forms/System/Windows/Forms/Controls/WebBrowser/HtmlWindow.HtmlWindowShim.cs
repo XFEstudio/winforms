@@ -33,7 +33,7 @@ public sealed partial class HtmlWindow
             _htmlWindow = window;
         }
 
-        public override IHTMLWindow2.Interface AssociatedWindow => NativeHtmlWindow;
+        public override AgileComPointer<IHTMLWindow2> AssociatedWindow => _htmlWindow.NativeHtmlWindow;
 
         public IHTMLWindow2.Interface NativeHtmlWindow => (IHTMLWindow2.Interface)_htmlWindow.NativeHtmlWindow.GetManagedObject();
 
